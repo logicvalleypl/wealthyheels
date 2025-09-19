@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "804290686637",
+    "project_id": "notification-c2830",
+    "storage_bucket": "notification-c2830.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:804290686637:android:01901f4eb7594e69f26024",
+        "android_client_info": {
+          "package_name": "com.example.notificationsss"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBqcGh5DEeUVKx-gl7i4I80-D4GkBywskw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:804290686637:android:c1ed108486324d4ff26024",
+        "android_client_info": {
+          "package_name": "com.wealthyheels.notifications"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBqcGh5DEeUVKx-gl7i4I80-D4GkBywskw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
