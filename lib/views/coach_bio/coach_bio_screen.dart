@@ -405,7 +405,7 @@ Thank you so much for this life changing experience.''',
             ),
             SizedBox(height: 40.h),
 
-          Center(
+            Center(
               child: Column(
                 mainAxisSize:
                     MainAxisSize.min, // so it doesn't take full height
@@ -427,10 +427,10 @@ Thank you so much for this life changing experience.''',
                     height: 50,
                     width: double.infinity,
                   ),
+                  SizedBox(height: 40.h),
                 ],
               ),
             ),
-
 
             // // Testimonial Input
             // TextField(

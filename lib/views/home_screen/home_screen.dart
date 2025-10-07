@@ -1394,7 +1394,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                       height,
                                       provider.homeData?.data?.books ?? [],
                                     ),
-                                    SizedBox(height: height * 0.08),
                                   ],
                                 ),
                               ),
