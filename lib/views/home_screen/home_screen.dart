@@ -1052,6 +1052,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -1156,6 +1157,18 @@ class _HomeScreenState extends State<HomeScreen> {
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Could not launch TikTok page')),
+          );
+        }
+        break;
+      case 5:
+        final Uri url = Uri.parse(
+          'https://www.youtube.com/channel/UCFPSoafQXnrVCe-23XlUyPA',
+        );
+        if (await canLaunchUrl(url)) {
+          await launchUrl(url, mode: LaunchMode.externalApplication);
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Could not launch YouTube page')),
           );
         }
         break;
@@ -1427,6 +1440,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   const BottomNavigationBarItem(
                     icon: Icon(Icons.tiktok),
                     label: 'TikTok',
+                  ),
+                  const BottomNavigationBarItem(
+                    icon: Icon(FontAwesomeIcons.youtube),
+                    label: 'YouTube',
                   ),
                 ],
                 onTap: _onNavItemTapped,
