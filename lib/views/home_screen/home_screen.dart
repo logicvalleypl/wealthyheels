@@ -1067,6 +1067,7 @@ import 'package:wealthy_heels/views/book_consultant/history.dart';
 import 'package:wealthy_heels/views/book_consultant/session_booking.dart';
 import 'package:wealthy_heels/views/book_detail/book_detail_screen.dart';
 import 'package:wealthy_heels/views/paypal_payment/PaypalPaymentScreen.dart';
+import 'package:wealthy_heels/views/shop/book_templates.dart';
 import 'package:wealthy_heels/views/shop/shop_tabbar.dart';
 import 'package:wealthy_heels/views/auth/controllers/login_provider.dart';
 import '../../model/home_model.dart';
@@ -1293,6 +1294,13 @@ class _HomeScreenState extends State<HomeScreen> {
                           Icons.shopify,
                           'Books & Resources',
                           () => _navigate(context, const BooksResources()),
+                        ),
+
+                        _buildDrawerTile(
+                          context,
+                          Icons.shopify,
+                          'Templates',
+                          () => _navigate(context, BookTemplates()),
                         ),
                         _buildDrawerTile(
                           context,

@@ -7,6 +7,7 @@ class AppUrl {
   static const String bookedSessions = '/session/book_session';
   static const String getBookedSessions = '/player/player_my_trainings';
   static const String cancelBookedSessions = '/session/cancel_booking';
+  static const String Send_Email = '/shops/send-link';
 
   static String register = "/guest/signup_email";
 
@@ -18,6 +19,7 @@ class AppUrl {
 
   static String bookListing = "/books/listing";
   static String shopListing = "/shops/listing";
+  static String booktemplateslisting = "/book-templates/listing";
 
   static String bookCategory = "/books/categories";
   static String shopCategory = "/shops/categories";

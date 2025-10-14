@@ -708,4 +708,31 @@ class ApiService {
       rethrow;
     }
   }
+
+  Future<Response> getBooktemplates({FormData? params}) {
+    return apiClient.post(
+      url: AppUrl.booktemplateslisting,
+      params: params,
+      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      headers: {
+        'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
+        'token': AppConstant.getUserToken,
+      },
+    );
+  }
+
+  Future<Response> SendEmail({required int id}) async {
+    final formData = FormData.fromMap({'id': id});
+
+    try {
+      return await apiClient.post(
+        url: AppUrl.Send_Email,
+        params: formData,
+        baseUrl: 'https://wealthyheels.logic-valley.com/api',
+        headers: {'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR'},
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
