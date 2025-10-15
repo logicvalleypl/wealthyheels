@@ -3,6 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
+import 'package:wealthy_heels/utils/app_constant.dart';
 import 'package:wealthy_heels/utils/colors.dart';
 import 'package:wealthy_heels/views/shop/controller/shop_provider.dart';
 import '../book_detail/book_detail_screen.dart';
@@ -159,6 +160,8 @@ class _ShopScreenState extends State<ShopScreen> {
                                       onTap: () {
                                         Get.to(
                                           () => BookDetailScreen(
+                                            type: 'shop',
+                                            id: shop.id.toString(),
                                             imageUrl: shop.image ?? '',
                                             itemName: shop.title ?? '',
                                             price: '\$${shop.charges ?? 0}',
@@ -251,6 +254,8 @@ class _ShopScreenState extends State<ShopScreen> {
                                                 onTap: () {
                                                   Get.to(
                                                     () => PaypalPaymentScreen(
+                                                      type: 'shop',
+                                                      id: shop.id.toString(),
                                                       imageUrl:
                                                           shop.image ?? '',
                                                       itemName:

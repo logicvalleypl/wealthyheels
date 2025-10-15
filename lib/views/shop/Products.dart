@@ -283,6 +283,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
+import 'package:wealthy_heels/utils/app_constant.dart';
 import 'package:wealthy_heels/utils/images.dart';
 import 'package:wealthy_heels/views/widgets/custom_image.dart';
 
@@ -451,6 +452,8 @@ class _BooksResourcesState extends State<BooksResources> {
                                       onTap: () {
                                         Get.to(
                                           () => BookDetailScreen(
+                                            type: 'book',
+                                            id: book.id.toString(),
                                             imageUrl: book.image ?? '',
                                             itemName: book.title ?? '',
                                             price: '\$${book.charges ?? 0}',
@@ -542,6 +545,8 @@ class _BooksResourcesState extends State<BooksResources> {
                                                 onTap: () {
                                                   Get.to(
                                                     () => PaypalPaymentScreen(
+                                                      type: 'book',
+                                                      id: book.id.toString(),
                                                       imageUrl:
                                                           book.image ?? '',
                                                       itemName:

@@ -547,6 +547,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
+import 'package:wealthy_heels/utils/app_constant.dart';
 import 'package:wealthy_heels/utils/colors.dart';
 import '../auth/change_password/change_password.dart';
 import '../book_consultant/controller/session_proivider.dart';
@@ -1010,46 +1011,47 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                                       SizedBox(height: 8.h),
                                                       ElevatedButton(
                                                         onPressed: () {
-                                                          if (session
-                                                                  .sessionId !=
-                                                              null) {
-                                                            Navigator.push(
-                                                              context,
-                                                              MaterialPageRoute(
-                                                                builder:
-                                                                    (
-                                                                      context,
-                                                                    ) => PaypalPaymentScreen(
-                                                                      imageUrl:
-                                                                          '',
-                                                                      itemName:
-                                                                          session
-                                                                              .sessionTitle
-                                                                              ?.toString() ??
-                                                                          'Appointment Session',
-                                                                      price:
-                                                                          session.sessionPrice?.toStringAsFixed(
-                                                                            2,
-                                                                          ) ??
-                                                                          '0.00',
-                                                                      selectedTimes: [
-                                                                        session.startTime ??
-                                                                            '',
-                                                                      ],
-                                                                    ),
-                                                              ),
-                                                            );
-                                                          } else {
-                                                            ScaffoldMessenger.of(
-                                                              context,
-                                                            ).showSnackBar(
-                                                              const SnackBar(
-                                                                content: Text(
-                                                                  "Invalid session ID",
-                                                                ),
-                                                              ),
-                                                            );
-                                                          }
+                                                          // if (session
+                                                          //         .sessionId !=
+                                                          //     null) {
+                                                          //   Navigator.push(
+                                                          //     context,
+                                                          //     MaterialPageRoute(
+                                                          //       builder:
+                                                          //           (
+                                                          //             context,
+                                                          //           ) =>
+                                                          //           PaypalPaymentScreen(
+                                                          //             imageUrl:
+                                                          //                 '',
+                                                          //             itemName:
+                                                          //                 session
+                                                          //                     .sessionTitle
+                                                          //                     ?.toString() ??
+                                                          //                 'Appointment Session',
+                                                          //             price:
+                                                          //                 session.sessionPrice?.toStringAsFixed(
+                                                          //                   2,
+                                                          //                 ) ??
+                                                          //                 '0.00',
+                                                          //             selectedTimes: [
+                                                          //               session.startTime ??
+                                                          //                   '',
+                                                          //             ],
+                                                          //           ),
+                                                          //     ),
+                                                          //   );
+                                                          // } else {
+                                                          //   ScaffoldMessenger.of(
+                                                          //     context,
+                                                          //   ).showSnackBar(
+                                                          //     const SnackBar(
+                                                          //       content: Text(
+                                                          //         "Invalid session ID",
+                                                          //       ),
+                                                          //     ),
+                                                          //   );
+                                                          // }
                                                         },
                                                         style: ElevatedButton.styleFrom(
                                                           backgroundColor:

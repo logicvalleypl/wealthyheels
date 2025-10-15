@@ -296,6 +296,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
+import 'package:wealthy_heels/utils/app_constant.dart';
 import 'package:wealthy_heels/views/book_detail/book_detail_screen.dart';
 import 'package:wealthy_heels/views/shop/personal.dart';
 import '../../utils/colors.dart';
@@ -483,7 +484,7 @@ class CoursesScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(12.r),
                             color: AppColors.white,
                             border: Border.all(
-                              color: AppColors.lilacColor,
+                              color: AppColors.goldColor,
                               width: 1,
                             ),
                             boxShadow: [
@@ -501,6 +502,7 @@ class CoursesScreen extends StatelessWidget {
                                 onTap: () {
                                   Get.to(
                                     () => CourseDetailScreen(
+                                      id: course.id.toString(),
                                       imageUrl: course.image ?? '',
                                       courseTitleName: course.title ?? '',
                                       price: '\$${course.charges ?? 0}',
@@ -517,6 +519,7 @@ class CoursesScreen extends StatelessWidget {
                                 ),
                               ),
                               SizedBox(height: 8.h),
+
                               //   Text(
                               //   course.title != null &&
                               //           course.title!.length > 15
@@ -528,7 +531,6 @@ class CoursesScreen extends StatelessWidget {
                               //     fontWeight: FontWeight.bold,
                               //   ),
                               // ),
-
                               Text(
                                 course.title ?? '',
                                 style: TextStyle(
@@ -549,7 +551,7 @@ class CoursesScreen extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                 Text(
+                                  Text(
                                     course.trainer ?? '',
                                     style: TextStyle(
                                       fontSize: 16.sp,
@@ -580,6 +582,8 @@ class CoursesScreen extends StatelessWidget {
                                     onTap: () {
                                       Get.to(
                                         () => PaypalPaymentScreen(
+                                          type: 'course',
+                                          id: course.id.toString(),
                                           itemName: course.title ?? '',
                                           price: '\$${course.charges ?? 0}',
                                           imageUrl: course.image ?? '',
@@ -592,7 +596,7 @@ class CoursesScreen extends StatelessWidget {
                                       decoration: BoxDecoration(
                                         color: AppColors.white,
                                         border: Border.all(
-                                          color: AppColors.lilacColor,
+                                          color: AppColors.goldColor,
                                         ),
                                         borderRadius: BorderRadius.circular(
                                           8.r,

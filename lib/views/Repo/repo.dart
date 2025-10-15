@@ -357,7 +357,7 @@ class ApiService {
       return await apiClient.post(
         url: AppUrl.login,
         params: params, // Expects FormData
-        baseUrl: 'https://wealthyheels.logic-valley.com/api',
+        baseUrl: 'https://wealthyheels.com/admin/api',
         headers: {'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR'},
       );
     } catch (e) {
@@ -367,8 +367,7 @@ class ApiService {
 
   Future<Response> changePasswordToNewPass({var params}) {
     try {
-      final fullUrl =
-          'https://wealthyheels.logic-valley.com/api${AppUrl.changePassword}';
+      final fullUrl = '${AppUrl.baseUrl}${AppUrl.changePassword}';
       print("📡 Change Password URL: $fullUrl");
       print("📦 Params: $params");
       print(
@@ -378,7 +377,7 @@ class ApiService {
       return apiClient.post(
         url: AppUrl.changePassword,
         params: params,
-        baseUrl: 'https://wealthyheels.logic-valley.com/api',
+        baseUrl: AppUrl.baseUrl,
         headers: {
           'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
           'token': AppConstant.getUserToken,
@@ -405,7 +404,7 @@ class ApiService {
       return await apiClient.post(
         url: AppUrl.register,
         params: params, // Expects FormData
-        baseUrl: 'https://wealthyheels.logic-valley.com/api',
+        baseUrl: AppUrl.baseUrl,
         headers: {'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR'},
       );
     } catch (e) {
@@ -426,7 +425,20 @@ class ApiService {
       return await apiClient.post(
         url: AppUrl.verifyOtp,
         params: params, // Expects FormData
-        baseUrl: 'https://wealthyheels.logic-valley.com/api',
+        baseUrl: AppUrl.baseUrl,
+        headers: {'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR'},
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<Response> forgetverifyOtp({var params}) async {
+    try {
+      return await apiClient.post(
+        url: AppUrl.verifyOtp,
+        params: params, // Expects FormData
+        baseUrl: AppUrl.baseUrl,
         headers: {'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR'},
       );
     } catch (e) {
@@ -439,7 +451,7 @@ class ApiService {
       return await apiClient.post(
         url: AppUrl.resendOtp,
         params: params,
-        baseUrl: 'https://wealthyheels.logic-valley.com/api',
+        baseUrl: AppUrl.baseUrl,
         headers: {'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR'},
       );
     } catch (e) {
@@ -455,7 +467,7 @@ class ApiService {
     return apiClient.post(
       url: AppUrl.bookListing,
       params: params,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
       headers: {
         'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
         'token': AppConstant.getUserToken,
@@ -467,7 +479,7 @@ class ApiService {
     return apiClient.post(
       url: AppUrl.bookCategory,
       params: params,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
       headers: {
         'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
         'token': AppConstant.getUserToken,
@@ -479,7 +491,7 @@ class ApiService {
     return apiClient.post(
       url: AppUrl.shopListing,
       params: params,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
       headers: {
         'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
         'token': AppConstant.getUserToken,
@@ -491,7 +503,7 @@ class ApiService {
     return apiClient.post(
       url: AppUrl.shopCategory,
       params: params,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
       headers: {
         'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
         'token': AppConstant.getUserToken,
@@ -503,7 +515,7 @@ class ApiService {
     return apiClient.post(
       url: AppUrl.courseListing,
       params: params,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
       headers: {
         'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
         'token': AppConstant.getUserToken,
@@ -515,7 +527,7 @@ class ApiService {
     return apiClient.post(
       url: AppUrl.courseCategory,
       params: params,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
       headers: {
         'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
         'token': AppConstant.getUserToken,
@@ -527,7 +539,7 @@ class ApiService {
     return apiClient.post(
       url: AppUrl.getHomeData,
       params: params,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
       headers: {
         'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
         'token': AppConstant.getUserToken,
@@ -539,7 +551,7 @@ class ApiService {
     return apiClient.post(
       url: AppUrl.communityListing,
       params: params,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
       headers: {
         'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
         'token': AppConstant.getUserToken,
@@ -551,7 +563,7 @@ class ApiService {
     return apiClient.post(
       url: AppUrl.communityCategory,
       params: params,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
       headers: {
         'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
         'token': AppConstant.getUserToken,
@@ -563,7 +575,7 @@ class ApiService {
     return apiClient.post(
       url: AppUrl.profile,
       params: params,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
       headers: {
         'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
         'token': AppConstant.getUserToken,
@@ -597,7 +609,7 @@ class ApiService {
       url: AppUrl.sessionListing,
       params: formData,
       headers: headers,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
     );
   }
 
@@ -612,16 +624,14 @@ class ApiService {
     print('Booking session with ID: $sessionId');
     print('Headers: $headers');
     print('FormData: ${formData.fields}');
-    print(
-      'URL: https://wealthyheels.logic-valley.com/api${AppUrl.bookedSessions}',
-    );
+    print('${AppUrl.baseUrl}${AppUrl.bookedSessions}');
 
     try {
       final response = await apiClient.post(
         url: AppUrl.bookedSessions,
         params: formData,
         headers: headers,
-        baseUrl: 'https://wealthyheels.logic-valley.com/api',
+        baseUrl: AppUrl.baseUrl,
       );
       print('Response status: ${response.statusCode}');
       print('Response data: ${response.data}');
@@ -641,7 +651,7 @@ class ApiService {
     return apiClient.post(
       url: AppUrl.getBookedSessions,
       headers: headers,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
       params: FormData.fromMap({'listing': '', 'page_no': '', 'limit': '80'}),
     );
   }
@@ -663,7 +673,7 @@ class ApiService {
       url: AppUrl.cancelBookedSessions,
       params: formData,
       headers: headers,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
     );
   }
 
@@ -672,7 +682,7 @@ class ApiService {
       final response = await apiClient.post(
         url: AppUrl.getConsultant,
         params: params,
-        baseUrl: 'https://wealthyheels.logic-valley.com/api',
+        baseUrl: AppUrl.baseUrl,
         headers: {
           'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
           'token': AppConstant.getUserToken,
@@ -701,7 +711,7 @@ class ApiService {
       return await apiClient.post(
         url: '/guest/verify_forget_email',
         params: formData,
-        baseUrl: 'https://wealthyheels.logic-valley.com/api',
+        baseUrl: AppUrl.baseUrl,
         headers: {'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR'},
       );
     } catch (e) {
@@ -713,7 +723,7 @@ class ApiService {
     return apiClient.post(
       url: AppUrl.booktemplateslisting,
       params: params,
-      baseUrl: 'https://wealthyheels.logic-valley.com/api',
+      baseUrl: AppUrl.baseUrl,
       headers: {
         'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
         'token': AppConstant.getUserToken,
@@ -721,18 +731,34 @@ class ApiService {
     );
   }
 
-  Future<Response> SendEmail({required int id}) async {
-    final formData = FormData.fromMap({'id': id});
+  Future<Response> SendEmail({required String id, required String type}) async {
+    // or wherever you store it
+    final formData = FormData.fromMap({'id': id, 'type': type});
 
     try {
       return await apiClient.post(
         url: AppUrl.Send_Email,
         params: formData,
-        baseUrl: 'https://wealthyheels.logic-valley.com/api',
-        headers: {'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR'},
+        baseUrl: AppUrl.baseUrl,
+        headers: {
+          'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
+          'token': AppConstant.getUserToken,
+        },
       );
     } catch (e) {
       rethrow;
     }
+  }
+
+  Future<Response> getTemplateCategoryData({FormData? params}) {
+    return apiClient.post(
+      url: AppUrl.gettemplatecategory,
+      params: params,
+      baseUrl: AppUrl.baseUrl,
+      headers: {
+        'key': 'EX3hAgMaIMjtRDhOoodZXSF8anBDUR',
+        'token': AppConstant.getUserToken,
+      },
+    );
   }
 }

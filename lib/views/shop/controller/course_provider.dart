@@ -86,8 +86,6 @@
 //   }
 // }
 
-
-
 import 'package:dio/dio.dart' as dio;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -109,11 +107,12 @@ class CourseProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> fetchCourses({int page = 1, int limit = 10}) async {
+  Future<void> fetchCourses({int page = 1, int limit = 100}) async {
     var data = dio.FormData.fromMap({
       'page': page.toString(),
       'limit': limit.toString(),
-      'category': selectedCategoryId?.toString() ?? '0', // Send 0 for All Categories
+      'category':
+          selectedCategoryId?.toString() ?? '0', // Send 0 for All Categories
     });
 
     print('token here....: ${AppConstant.getUserToken}');
@@ -150,7 +149,10 @@ class CourseProvider extends ChangeNotifier {
         final categoryModel = ProductCategoryModel.fromJson(response.data);
         // Add "All Categories" as the first option
         categories = [
-          Category(id: null, name: 'All Categories'), // Null ID for All Categories
+          Category(
+            id: null,
+            name: 'All Categories',
+          ), // Null ID for All Categories
           ...?categoryModel.data?.categories,
         ];
         errorMessage = null;
@@ -173,11 +175,12 @@ class CourseProvider extends ChangeNotifier {
 
   String get currentCategoryName {
     if (selectedCategoryId == null) return 'All Categories';
-    return categories.firstWhere(
-          (cat) => cat.id == selectedCategoryId,
-      orElse: () => Category(id: null, name: 'All Categories'),
-    ).name ?? 'All Categories';
+    return categories
+            .firstWhere(
+              (cat) => cat.id == selectedCategoryId,
+              orElse: () => Category(id: null, name: 'All Categories'),
+            )
+            .name ??
+        'All Categories';
   }
 }
-
-

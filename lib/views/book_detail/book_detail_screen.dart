@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:wealthy_heels/utils/app_constant.dart';
 import 'package:wealthy_heels/views/paypal_payment/PaypalPaymentScreen.dart';
 
 import '../../utils/colors.dart';
@@ -14,11 +15,15 @@ class BookDetailScreen extends StatefulWidget {
   final String imageUrl;
   final String itemName;
   final String price;
+  final String type;
+  final String id;
   final String desc;
 
   const BookDetailScreen({
     super.key,
     required this.imageUrl,
+    required this.id,
+    required this.type,
     required this.itemName,
     required this.price,
     required this.desc,
@@ -226,6 +231,8 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                   onTap: () {
                     Get.to(
                       () => PaypalPaymentScreen(
+                        type: widget.type,
+                        id: widget.id,
                         imageUrl: widget.imageUrl,
                         itemName: widget.itemName,
                         price: widget.price,

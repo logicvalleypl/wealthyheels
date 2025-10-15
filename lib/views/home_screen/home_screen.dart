@@ -1056,6 +1056,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:wealthy_heels/utils/app_constant.dart';
 import 'package:wealthy_heels/utils/images.dart';
 import 'package:wealthy_heels/views/ReminderModule/ReminderScreen.dart';
 import 'package:wealthy_heels/views/ReminderModule/reminder_dialogue.dart';
@@ -1298,7 +1299,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                         _buildDrawerTile(
                           context,
-                          Icons.shopify,
+                          Icons.library_books,
                           'Templates',
                           () => _navigate(context, BookTemplates()),
                         ),
@@ -1739,6 +1740,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: () {
                       Get.to(
                         () => BookDetailScreen(
+                          type: 'book',
+                          id: book.id.toString(),
                           imageUrl: book.image ?? '',
                           itemName: book.title ?? '',
                           price: '\$${book.charges ?? 0}',
@@ -1785,7 +1788,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         onTap: () {
                           Get.to(
                             () => PaypalPaymentScreen(
+                              id: book.id.toString(),
+                              type: 'book',
                               imageUrl: book.image ?? '',
+
                               itemName: book.title ?? '',
                               price: '\$${book.charges ?? 0}',
                             ),

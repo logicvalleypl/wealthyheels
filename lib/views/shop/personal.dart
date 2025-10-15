@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:wealthy_heels/utils/app_constant.dart';
 import '../../utils/colors.dart';
 import '../Widgets/CustomButton.dart';
 import '../paypal_payment/PaypalPaymentScreen.dart';
@@ -46,10 +47,7 @@ class PersonalScreen extends StatelessWidget {
             ),
             title: Text(
               "Personal Development",
-              style: TextStyle(
-                fontSize: 16.sp,
-                color: AppColors.lilacColor,
-              ),
+              style: TextStyle(fontSize: 16.sp, color: AppColors.lilacColor),
             ),
             centerTitle: true,
             actions: [],
@@ -125,16 +123,18 @@ class PersonalScreen extends StatelessWidget {
                             CustomButton(
                               name: 'Buy Now',
                               onTap: () {
-                                Navigator.of(context).push(
-                                  MaterialPageRoute(
-                                    builder: (context) => PaypalPaymentScreen(
-                                      imageUrl: imageUrl,
-                                      itemName: itemName,
-                                      price: price,
-                                      selectedTimes: const [],
-                                    ),
-                                  ),
-                                );
+                                // Navigator.of(context).push(
+                                //   MaterialPageRoute(
+                                //     builder:
+                                //         (context) => PaypalPaymentScreen(
+                                          
+                                //           imageUrl: imageUrl,
+                                //           itemName: itemName,
+                                //           price: price,
+                                //           selectedTimes: const [],
+                                //         ),
+                                //   ),
+                               //);
                               },
                               height: 40.h,
                               width: 120.w,

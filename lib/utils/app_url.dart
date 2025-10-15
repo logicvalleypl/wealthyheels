@@ -1,5 +1,5 @@
 class AppUrl {
-  static String baseUrl = "https://wealthyheels.logic-valley.com/api";
+  static String baseUrl = "https://wealthyheels.com/admin/api";
 
   static String login = "/guest/signin_email";
 
@@ -20,6 +20,7 @@ class AppUrl {
   static String bookListing = "/books/listing";
   static String shopListing = "/shops/listing";
   static String booktemplateslisting = "/book-templates/listing";
+  static String gettemplatecategory = "/book-templates/categories";
 
   static String bookCategory = "/books/categories";
   static String shopCategory = "/shops/categories";

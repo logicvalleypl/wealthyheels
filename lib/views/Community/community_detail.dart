@@ -59,7 +59,7 @@ class CommunityDetailScreen extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.all(3.w), // Thickness of the border
                     decoration: BoxDecoration(
-                      color: AppColors.lilacColor, // Border color
+                      color: AppColors.goldColor, // Border color
                       borderRadius: BorderRadius.circular(
                         18.r,
                       ), // Slightly larger for outer container

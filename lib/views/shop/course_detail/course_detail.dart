@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:wealthy_heels/utils/app_constant.dart';
 import 'package:wealthy_heels/views/home_screen/home_screen.dart';
 import '../../../utils/colors.dart';
 import '../../Widgets/CustomButton.dart';
@@ -9,6 +10,7 @@ import '../../paypal_payment/PaypalPaymentScreen.dart';
 class CourseDetailScreen extends StatelessWidget {
   final String imageUrl;
   final String courseTitleName;
+  final String id;
   final String price;
   final String trainer;
   final String desc;
@@ -19,6 +21,7 @@ class CourseDetailScreen extends StatelessWidget {
     required this.courseTitleName,
     required this.price,
     required this.trainer,
+    required this.id,
     required this.desc,
   });
 
@@ -127,6 +130,8 @@ class CourseDetailScreen extends StatelessWidget {
                       onTap: () {
                         Get.to(
                           () => PaypalPaymentScreen(
+                            id: id,
+                            type: "course",
                             imageUrl: imageUrl,
                             itemName: courseTitleName,
                             price: price,

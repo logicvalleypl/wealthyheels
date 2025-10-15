@@ -20,6 +20,7 @@ import 'package:wealthy_heels/views/book_consultant/controller/session_proivider
 import 'package:wealthy_heels/views/book_detail/controller/book_detail_provider.dart';
 import 'package:wealthy_heels/views/history/history_provider.dart';
 import 'package:wealthy_heels/views/notification/notifications.dart';
+import 'package:wealthy_heels/views/paypal_payment/controller/send_email.dart';
 import 'package:wealthy_heels/views/profile/controller/profile_provider.dart';
 import 'package:wealthy_heels/views/shop/controller/book_templates_provider.dart';
 import 'package:wealthy_heels/views/shop/controller/course_provider.dart';
@@ -77,7 +78,8 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ConsultantProvider()),
         ChangeNotifierProvider(create: (_) => BookDetailProvider()),
         ChangeNotifierProvider(create: (_) => ShopProvider()),
-        ChangeNotifierProvider(create: (_) => BookProvider()),
+        ChangeNotifierProvider(create: (_) => BookTemplateProvider()),
+        ChangeNotifierProvider(create: (_) => EmailProvider()),
       ],
       child: ScreenUtilInit(
         designSize: const Size(375, 812),
